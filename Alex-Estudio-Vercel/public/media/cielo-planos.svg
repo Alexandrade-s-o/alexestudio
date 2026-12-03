@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#6bc9ff" stroke-opacity=".32"/></pattern>
+<radialGradient id="night" cx=".6" cy=".4" r=".73"><stop stop-color="#175994"/><stop offset="1" stop-color="#051d44"/></radialGradient>
+<linearGradient id="draft" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b2e5ff" stop-opacity=".68"/><stop offset="1" stop-color="#b2e5ff" stop-opacity=".16"/></linearGradient>
+</defs>
+<path fill="url(#night)" d="M0 0h1440v900H0z"/>
+<path fill="url(#grid)" d="M0 0h1440v900H0z"/>
+<g fill="none" stroke="url(#draft)" stroke-width="2">
+<path d="M67 382h205v-87h94v-52h198v58h118v-92h242v69h175v66h124v69h143M146 405V166h236v-46h691v45h222v245M60 426h1320M442 423V136m118 287V136m119 287V136m119 287V136m119 287V136m117 287V136" />
+<path d="M147 276h1145M147 316h1145M147 359h1145M117 145v279m1208-279v279M148 98h1147m-1147-15v31m1147-31v31" stroke-dasharray="8 5"/>
+<circle cx="1130" cy="121" r="61" stroke-opacity=".8"/><path d="M1130 198V49m-76 72h152m-76-49 8 18m-8-18-8 18"/>
+<path d="M966 83l22 0m-11-11v22M271 145h30m-15-15v30M1246 448h30m-15-15v30M567 470h30m-15-15v30"/>
+</g><g fill="#b8e5ff" font-family="monospace" font-size="13" letter-spacing="4" opacity=".66"><text x="184" y="84">CASA AZUL / ALZADO CONCEPTUAL</text><text x="612" y="155">ESTRUCTURA · MEMORIA</text><text x="1207" y="413">CORTE A-A</text></g></svg>
