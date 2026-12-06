@@ -1,0 +1,64 @@
+body { margin: 0; background: #efe9e0 }
+a { color: #121212 } a:hover { color: #121212 }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
+.lk { text-decoration-thickness: 2px; text-underline-offset: 6px }
+.lk:hover { text-decoration-line: underline !important; text-decoration-color: #a43dff !important }
+a:focus-visible { outline: 2px solid #a43dff; outline-offset: 3px }
+.hero { position: relative; padding: 140px 40px 40px }
+.hero-stage { position: relative; max-width: 1200px; margin: 0 auto; padding-bottom: 150px }
+.hero-lock { width: 100% }
+.ch { padding: 110px 40px }
+.ch-stage { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 40px 72px }
+.ch-stage.rev { flex-direction: row-reverse }
+.meta { flex: 1 1 240px; display: flex; flex-direction: column; gap: 14px }
+.shot { flex: 3 1 560px; min-width: 0 }
+.outro { padding: 140px 40px 48px }
+.stream, .melt { transform-box: fill-box; transform-origin: 50% 0 }
+.front { opacity: 0 }
+@keyframes dripIn { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes drip { 0%, 100% { transform: scaleY(1) } 50% { transform: scaleY(1.07) } }
+@keyframes fallH { 0%, 49.9% { transform: translateY(0); opacity: 0 } 50% { transform: translateY(0); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.9,.55) } 100% { transform: translateY(470px); opacity: 0 } }
+@keyframes fallI { 0%, 49.9% { transform: translateY(0); opacity: 0 } 50% { transform: translateY(0); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.9,.55) } 100% { transform: translateY(80px); opacity: 0 } }
+@keyframes neonOn { 0% { opacity: 0 } 7% { opacity: 1 } 11% { opacity: .12 } 17% { opacity: 1 } 21% { opacity: .35 } 30%, 100% { opacity: 1 } }
+@keyframes glow { 0%, 100% { filter: drop-shadow(0 0 3px rgba(164,61,255,.95)) drop-shadow(0 0 14px rgba(164,61,255,.5)) } 50% { filter: drop-shadow(0 0 5px rgba(164,61,255,1)) drop-shadow(0 0 24px rgba(164,61,255,.68)) } }
+@keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+@keyframes cue { 0% { transform: translateY(-8px); opacity: 0 } 30% { opacity: 1 } 100% { transform: translateY(24px); opacity: 0 } }
+@keyframes stream { to { transform: scaleY(5) } }
+@keyframes lockUp { to { transform: translateY(-18vh) scale(.94) } }
+@keyframes vanish { to { opacity: 0 } }
+@keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pourIn { from { transform: translateY(-101%) } to { transform: none } }
+@keyframes frontOut { 0%, 82% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes drift { from { transform: translateY(6vh) } to { transform: translateY(-6vh) } }
+@keyframes melt { to { transform: scaleY(3.4) } }
+@keyframes metaIn { from { opacity: 0; transform: translateY(56px) } to { opacity: 1; transform: none } }
+@keyframes phoneIn { from { opacity: 0; transform: translateY(140px) rotate(4deg) } to { opacity: 1; transform: none } }
+@keyframes outroIn { from { opacity: 0; transform: translateY(80px) } to { opacity: 1; transform: none } }
+@keyframes cool { from { fill: #a43dff } to { fill: #cdbde0 } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero { height: 190vh; padding: 0 40px; box-sizing: border-box; view-timeline: --hero block }
+    .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; display: flex; align-items: center; justify-content: center }
+    .hero-lock { width: min(100%, 1200px); animation: lockUp cubic-bezier(.45,0,.55,1) both; animation-timeline: --hero; animation-range: contain 0% exit 60% }
+    .stream { animation: stream cubic-bezier(.55,.06,.68,.19) both; animation-timeline: --hero; animation-range: contain 0% exit 50% }
+    .hdrops { animation: vanish linear both; animation-timeline: --hero; animation-range: contain 0% contain 18% }
+    .cue { animation: vanish linear both; animation-timeline: --hero; animation-range: contain 0% contain 12% }
+    .ch { height: 250vh; padding: 0 40px; box-sizing: border-box; view-timeline: --ch block }
+    .ch-stage { position: sticky; top: 0; height: 100vh; height: 100svh }
+    .shot { flex: 0 1 auto; width: min(100%, 860px, calc((100svh - 220px) * 1.6)) }
+    .frame { animation: drift linear both; animation-timeline: --ch; animation-range: cover 0% cover 100% }
+    .pourer { animation: pourIn cubic-bezier(.22,.61,.36,1) both; animation-timeline: --ch; animation-range: entry 60% contain 38% }
+    .front { animation: frontOut linear both; animation-timeline: --ch; animation-range: entry 60% contain 38% }
+    .bdrips { animation: appear ease both; animation-timeline: --ch; animation-range: contain 36% contain 44% }
+    .bdrops { animation: vanish linear both; animation-timeline: --ch; animation-range: contain 58% contain 66% }
+    .melt { animation: melt cubic-bezier(.55,.06,.68,.19) both; animation-timeline: --ch; animation-range: contain 60% exit 45% }
+    .meta { animation: metaIn cubic-bezier(.22,.61,.36,1) both; animation-timeline: --ch; animation-range: entry 85% contain 32% }
+    .phone-in { animation: phoneIn cubic-bezier(.22,.61,.36,1) both; animation-timeline: --ch; animation-range: contain 14% contain 46% }
+    .outro { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; view-timeline: --out block }
+    .outro-in { animation: outroIn cubic-bezier(.22,.61,.36,1) both; animation-timeline: --out; animation-range: entry 0% entry 90% }
+    .cool { animation: cool ease both; animation-timeline: --out; animation-range: entry 30% entry 100% }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
